@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlanarM – Unduh pemutar musik Android</title>
+<meta name="description" content="PlanarM adalah pemutar musik streaming untuk Android, dibangun 100% dengan Kotlin di atas NewPipe Extractor. Unduh versi Pre-Alpha.">
+<meta name="theme-color" content="#0E1016">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0E1016;--panel:#1A1D26;--line:#2A2E3A;--text:#F4EFEA;--mute:#A3A6B3;--or:#FF6B35}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;letter-spacing:-.02em}
+h1,h2,h3{margin:0;line-height:1.05}
+p{margin:0}
+:focus-visible{outline:3px solid #FFB08A;outline-offset:3px}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--or);color:#1A0D06;font-weight:600;text-decoration:none;padding:16px 30px;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{background:#FF8458;transform:translateY(-2px)}
+.btn.sm{padding:10px 20px;font-size:15px}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:130px clamp(20px,5vw,64px) 90px}
+#waves{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 68% 50%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 70% 70% at 68% 50%,#000 25%,transparent 80%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1200px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(42px,6.2vw,82px);font-weight:800}
+.lead{max-width:30em;color:var(--mute);font-size:19px;margin:24px 0 36px}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+.phones{display:flex;justify-content:center;padding:30px 0}
+.ph{margin:0;width:min(260px,44%);border:6px solid #262A35;border-radius:36px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px #343947}
+.ph img{display:block;width:100%;height:auto}
+.ph.a{transform:rotate(-4deg) translateY(26px);z-index:2}
+.ph.b{transform:rotate(3deg) translateY(-26px);margin-left:-30px}
+.sec{max-width:1200px;margin:auto;padding:100px clamp(20px,5vw,64px)}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800}
+.why{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.why img{width:clamp(150px,22vw,280px);height:auto;border-radius:22%;box-shadow:0 24px 70px rgba(240,90,0,.35)}
+.why p{color:var(--mute);max-width:36em;margin-top:20px;font-size:18px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px}
+.feat div{padding:4px 32px 4px 0}
+.feat div+div{padding-left:32px;border-left:1px solid var(--line)}
+.feat h3{font-size:24px;margin-bottom:12px}
+.feat p{color:var(--mute)}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:28px;max-width:720px}
+.steps li{display:grid;grid-template-columns:64px 1fr;align-items:start}
+.steps b{font:800 52px/1 'Bricolage Grotesque',sans-serif;color:var(--or)}
+.steps h3{font-size:24px;margin-bottom:6px}
+.steps p{color:var(--mute)}
+.warn{margin-top:40px;max-width:720px;border-left:3px solid var(--or);padding:6px 0 6px 20px;color:var(--mute)}
+.cta{background:var(--or);color:#1A0D06;text-align:center;padding:96px clamp(20px,5vw,64px)}
+.cta h2{max-width:14em;margin:0 auto 32px}
+.cta .btn{background:#14110E;color:#fff}
+.cta .btn:hover{background:#000}
+footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:860px){
+.hero-in,.why{grid-template-columns:1fr}
+.why img{width:140px}
+.feat{grid-template-columns:1fr;gap:28px}
+.feat div,.feat div+div{padding:0;border:0}
+.feat div+div{border-top:1px solid var(--line);padding-top:28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#"><img src="assets/logo.svg" alt="" width="38" height="38">PlanarM</a>
+<a class="btn sm" data-download href="#">Unduh APK</a>
+</header>
+<main>
+<section class="hero">
+<svg id="waves" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="hero-in">
+<div>
+<h1>Dengar detail yang selama ini terlewat.</h1>
+<p class="lead">PlanarM adalah pemutar musik streaming untuk Android. Tampilannya gelap dengan aksen orange, dibangun 100% dengan Kotlin di atas NewPipe Extractor.</p>
+<a class="btn" data-download href="#">Unduh versi <span data-version>Pre-Alpha</span></a>
+<p class="note">Gratis untuk Android. Unduhan lewat MediaFire.</p>
+</div>
+<div class="phones">
+<figure class="ph a"><img src="assets/screenshot-beranda.jpg" width="540" height="1200" alt="Beranda PlanarM dengan pilihan suasana Semua, Santai, Fokus, Olahraga serta daftar lagu yang baru diputar"></figure>
+<figure class="ph b"><img src="assets/screenshot-pemutar.jpg" width="540" height="1200" alt="Layar Sedang diputar di PlanarM dengan sampul besar, bilah progres, serta tombol Lirik dan Antrean"></figure>
+</div>
+</div>
+</section>
+
+<section class="sec why">
+<img src="assets/logo.svg" alt="Logo PlanarM: huruf P dari tiga garis sejajar" width="280" height="280">
+<div>
+<h2>Kenapa namanya Planar?</h2>
+<p>Driver planar magnetic memakai diafragma tipis dan rata yang digerakkan di seluruh permukaannya sekaligus, sehingga suara terdengar cepat dan bersih.</p>
+<p>Logo PlanarM meniru itu: huruf P disusun dari tiga jejak konduktor yang sejajar, seperti jalur tipis pada diafragma.</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<h2>Yang bisa kamu lakukan</h2>
+<div class="feat">
+<div><h3>Pilih sesuai suasana</h3><p>Di Beranda, pilih Santai, Fokus, atau Olahraga, lalu lanjutkan dari lagu yang baru diputar.</p></div>
+<div><h3>Pemutar layar penuh</h3><p>Sampul besar, bilah progres yang jelas, serta tombol Lirik dan Antrean dalam satu layar.</p></div>
+<div><h3>Cari dan simpan</h3><p>Temukan lagu lewat Cari, lalu kumpulkan favoritmu di Koleksi.</p></div>
+</div>
+</section>
+
+<section class="sec" id="pasang" style="padding-top:0">
+<h2>Cara memasang</h2>
+<ol class="steps">
+<li><b>1</b><div><h3>Unduh APK</h3><p>Tekan tombol unduh, lalu ambil file di halaman MediaFire.</p></div></li>
+<li><b>2</b><div><h3>Izinkan pemasangan</h3><p>Saat diminta, aktifkan izin pasang aplikasi dari sumber luar untuk browser yang kamu pakai.</p></div></li>
+<li><b>3</b><div><h3>Buka dan pasang</h3><p>Buka <span data-file>PlanarM-Pre-Alpha.apk</span> dari notifikasi atau folder Unduhan, lalu ketuk Pasang.</p></div></li>
+</ol>
+<p class="warn">Ini versi pre-alpha. Beberapa fitur belum lengkap dan bug masih mungkin muncul.</p>
+</section>
+
+<section class="cta">
+<h2>Coba PlanarM sekarang</h2>
+<a class="btn" data-download href="#">Unduh versi <span data-version>Pre-Alpha</span></a>
+</section>
+</main>
+<footer>PlanarM dibuat dengan Kotlin dan NewPipe Extractor. Versi <span data-version>Pre-Alpha</span>.</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+var c=window.PLANARM_CONFIG||{};
+document.querySelectorAll('[data-download]').forEach(function(a){a.href=c.downloadUrl||'#';a.rel='noopener'});
+document.querySelectorAll('[data-version]').forEach(function(e){if(c.version)e.textContent=c.version});
+document.querySelectorAll('[data-file]').forEach(function(e){if(c.fileName)e.textContent=c.fileName});
+
+var svg=document.getElementById('waves'),N=18,ns='http://www.w3.org/2000/svg',ps=[];
+for(var i=0;i<N;i++){var p=document.createElementNS(ns,'path');p.setAttribute('fill','none');p.setAttribute('stroke','#FF6B35');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-opacity',(0.12+0.22*Math.sin(Math.PI*(i+.5)/N)).toFixed(2));svg.appendChild(p);ps.push(p)}
+function draw(t){
+for(var i=0;i<N;i++){
+var y0=(i+1)*600/(N+1),d='';
+for(var x=0;x<=1200;x+=15){
+var env=Math.sin(Math.PI*x/1200);
+var y=y0+Math.sin(x/110+t*0.0011+i*0.42)*22*env+Math.sin(x/53-t*0.0007+i*0.9)*7*env;
+d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+ps[i].setAttribute('d',d)}}
+draw(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+})();
+</script>
+</body>
+</html>
