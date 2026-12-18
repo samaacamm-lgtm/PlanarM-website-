@@ -30,11 +30,22 @@ h1{font-size:clamp(42px,6.2vw,82px);font-weight:800}
 .lead{max-width:30em;color:var(--mute);font-size:19px;margin:24px 0 36px}
 .note{color:var(--mute);font-size:14px;margin-top:16px}
 .phones{display:flex;justify-content:center;align-items:center;padding:30px 0}
-.ph{margin:0;width:min(200px,32%);border:6px solid #262A35;border-radius:36px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px #343947}
+.ph{margin:0;width:min(200px,32%);border:6px solid #262A35;border-radius:36px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px #343947;--x:0%;--y:0px;--r:0deg;--s:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.ph button{display:block;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph button:focus-visible{outline-offset:-5px}
 .ph img{display:block;width:100%;height:auto}
-.ph.a{transform:rotate(-5deg) translateY(30px);z-index:1}
-.ph.b{transform:translateY(-14px);margin-left:-34px;z-index:3}
-.ph.c{transform:rotate(5deg) translateY(30px);margin-left:-34px;z-index:2}
+.ph.a{--r:-5deg;--y:30px;z-index:1}
+.ph.b{--y:-14px;margin-left:-34px;z-index:3}
+.ph.c{--r:5deg;--y:30px;margin-left:-34px;z-index:2}
+.phones[data-active=a] .ph.a{--r:0deg;--y:8px;--s:1.14;z-index:4}
+.phones[data-active=a] .ph.b{--x:12%;--s:.94}
+.phones[data-active=a] .ph.c{--x:14%;--s:.92}
+.phones[data-active=b] .ph.b{--y:-10px;--s:1.14;z-index:4}
+.phones[data-active=b] .ph.a{--x:-12%;--s:.92}
+.phones[data-active=b] .ph.c{--x:12%;--s:.92}
+.phones[data-active=c] .ph.c{--r:0deg;--y:8px;--s:1.14;z-index:4}
+.phones[data-active=c] .ph.b{--x:-12%;--s:.94}
+.phones[data-active=c] .ph.a{--x:-14%;--s:.92}
 .sec{max-width:1200px;margin:auto;padding:100px clamp(20px,5vw,64px)}
 h2{font-size:clamp(32px,4.4vw,54px);font-weight:800}
 .why{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,80px);align-items:center}
@@ -82,9 +93,9 @@ footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-a
 <p class="note">Gratis untuk Android. Unduhan lewat MediaFire.</p>
 </div>
 <div class="phones">
-<figure class="ph a"><img src="assets/screenshot-beranda.jpg" width="540" height="1200" alt="Beranda PlanarM dengan pilihan suasana Semua, Santai, Fokus, Olahraga, serta kotak sampul lagu yang baru diputar"></figure>
-<figure class="ph b"><img src="assets/screenshot-pemutar.jpg" width="540" height="1200" alt="Layar Sedang diputar di PlanarM dengan latar warna dari sampul lagu, bilah progres, serta tombol Lirik dan Antrean"></figure>
-<figure class="ph c"><img src="assets/screenshot-artis.jpg" width="540" height="1200" alt="Halaman artis Necry Talkie di PlanarM dengan tombol Putar, Berlangganan, serta tab Lagu, Album, dan Tentang"></figure>
+<figure class="ph a" data-k="a"><button type="button" aria-pressed="false"><img src="assets/screenshot-beranda.jpg" width="540" height="1200" alt="Beranda PlanarM dengan pilihan suasana Semua, Santai, Fokus, Olahraga, serta kotak sampul lagu yang baru diputar"></button></figure>
+<figure class="ph b" data-k="b"><button type="button" aria-pressed="false"><img src="assets/screenshot-pemutar.jpg" width="540" height="1200" alt="Layar Sedang diputar di PlanarM dengan latar warna dari sampul lagu, bilah progres, serta tombol Lirik dan Antrean"></button></figure>
+<figure class="ph c" data-k="c"><button type="button" aria-pressed="false"><img src="assets/screenshot-artis.jpg" width="540" height="1200" alt="Halaman artis Necry Talkie di PlanarM dengan tombol Putar, Berlangganan, serta tab Lagu, Album, dan Tentang"></button></figure>
 </div>
 </div>
 </section>
@@ -144,6 +155,17 @@ d+=(x?'L':'M')+x+' '+y.toFixed(1)}
 ps[i].setAttribute('d',d)}}
 draw(0);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+})();
+</script>
+<script>
+(function(){
+var box=document.querySelector('.phones');if(!box)return;
+var bs=box.querySelectorAll('.ph button');
+bs.forEach(function(b){b.addEventListener('click',function(){
+var k=b.parentNode.dataset.k;
+if(box.dataset.active===k)delete box.dataset.active;else box.dataset.active=k;
+bs.forEach(function(x){x.setAttribute('aria-pressed',String(x.parentNode.dataset.k===box.dataset.active))})
+})})
 })();
 </script>
 </body>
