@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PlanarM – Unduh pemutar musik Android</title>
-<meta name="description" content="PlanarM adalah pemutar musik streaming untuk Android, dibangun 100% dengan Kotlin di atas NewPipe Extractor. Unduh versi Pre-Alpha.">
+<meta name="description" content="PlanarM adalah pemutar musik streaming untuk Android, dibangun 100% dengan Kotlin di atas NewPipe Extractor. Unduh versi v0.5.2 Dynamic Driver.">
 <meta name="theme-color" content="#0E1016">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@ p{margin:0}
 :focus-visible{outline:3px solid #FFB08A;outline-offset:3px}
 .top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,64px)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:800;font-size:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--or);color:#1A0D06;font-weight:600;text-decoration:none;padding:16px 30px;border-radius:999px;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.3em;background:var(--or);color:#1A0D06;font-weight:600;text-decoration:none;padding:16px 30px;border-radius:999px;transition:transform .2s,background .2s}
 .btn:hover{background:#FF8458;transform:translateY(-2px)}
 .btn.sm{padding:10px 20px;font-size:15px}
 .hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:130px clamp(20px,5vw,64px) 90px}
@@ -29,11 +29,12 @@ p{margin:0}
 h1{font-size:clamp(42px,6.2vw,82px);font-weight:800}
 .lead{max-width:30em;color:var(--mute);font-size:19px;margin:24px 0 36px}
 .note{color:var(--mute);font-size:14px;margin-top:16px}
-.phones{display:flex;justify-content:center;padding:30px 0}
-.ph{margin:0;width:min(260px,44%);border:6px solid #262A35;border-radius:36px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px #343947}
+.phones{display:flex;justify-content:center;align-items:center;padding:30px 0}
+.ph{margin:0;width:min(200px,32%);border:6px solid #262A35;border-radius:36px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px #343947}
 .ph img{display:block;width:100%;height:auto}
-.ph.a{transform:rotate(-4deg) translateY(26px);z-index:2}
-.ph.b{transform:rotate(3deg) translateY(-26px);margin-left:-30px}
+.ph.a{transform:rotate(-5deg) translateY(30px);z-index:1}
+.ph.b{transform:translateY(-14px);margin-left:-34px;z-index:3}
+.ph.c{transform:rotate(5deg) translateY(30px);margin-left:-34px;z-index:2}
 .sec{max-width:1200px;margin:auto;padding:100px clamp(20px,5vw,64px)}
 h2{font-size:clamp(32px,4.4vw,54px);font-weight:800}
 .why{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,80px);align-items:center}
@@ -77,12 +78,13 @@ footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-a
 <div>
 <h1>Dengar detail yang selama ini terlewat.</h1>
 <p class="lead">PlanarM adalah pemutar musik streaming untuk Android. Tampilannya gelap dengan aksen orange, dibangun 100% dengan Kotlin di atas NewPipe Extractor.</p>
-<a class="btn" data-download href="#">Unduh versi <span data-version>Pre-Alpha</span></a>
+<a class="btn" data-download href="#">Unduh versi <span data-version>v0.5.2 Dynamic Driver</span></a>
 <p class="note">Gratis untuk Android. Unduhan lewat MediaFire.</p>
 </div>
 <div class="phones">
-<figure class="ph a"><img src="assets/screenshot-beranda.jpg" width="540" height="1200" alt="Beranda PlanarM dengan pilihan suasana Semua, Santai, Fokus, Olahraga serta daftar lagu yang baru diputar"></figure>
-<figure class="ph b"><img src="assets/screenshot-pemutar.jpg" width="540" height="1200" alt="Layar Sedang diputar di PlanarM dengan sampul besar, bilah progres, serta tombol Lirik dan Antrean"></figure>
+<figure class="ph a"><img src="assets/screenshot-beranda.jpg" width="540" height="1200" alt="Beranda PlanarM dengan pilihan suasana Semua, Santai, Fokus, Olahraga, serta kotak sampul lagu yang baru diputar"></figure>
+<figure class="ph b"><img src="assets/screenshot-pemutar.jpg" width="540" height="1200" alt="Layar Sedang diputar di PlanarM dengan latar warna dari sampul lagu, bilah progres, serta tombol Lirik dan Antrean"></figure>
+<figure class="ph c"><img src="assets/screenshot-artis.jpg" width="540" height="1200" alt="Halaman artis Necry Talkie di PlanarM dengan tombol Putar, Berlangganan, serta tab Lagu, Album, dan Tentang"></figure>
 </div>
 </div>
 </section>
@@ -110,17 +112,17 @@ footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-a
 <ol class="steps">
 <li><b>1</b><div><h3>Unduh APK</h3><p>Tekan tombol unduh, lalu ambil file di halaman MediaFire.</p></div></li>
 <li><b>2</b><div><h3>Izinkan pemasangan</h3><p>Saat diminta, aktifkan izin pasang aplikasi dari sumber luar untuk browser yang kamu pakai.</p></div></li>
-<li><b>3</b><div><h3>Buka dan pasang</h3><p>Buka <span data-file>PlanarM-Pre-Alpha.apk</span> dari notifikasi atau folder Unduhan, lalu ketuk Pasang.</p></div></li>
+<li><b>3</b><div><h3>Buka dan pasang</h3><p>Buka <span data-file>PlanarM v0.5.2 Dynamic Driver.apk</span> dari notifikasi atau folder Unduhan, lalu ketuk Pasang.</p></div></li>
 </ol>
 <p class="warn">Ini versi pre-alpha. Beberapa fitur belum lengkap dan bug masih mungkin muncul.</p>
 </section>
 
 <section class="cta">
 <h2>Coba PlanarM sekarang</h2>
-<a class="btn" data-download href="#">Unduh versi <span data-version>Pre-Alpha</span></a>
+<a class="btn" data-download href="#">Unduh versi <span data-version>v0.5.2 Dynamic Driver</span></a>
 </section>
 </main>
-<footer>PlanarM dibuat dengan Kotlin dan NewPipe Extractor. Versi <span data-version>Pre-Alpha</span>.</footer>
+<footer>PlanarM dibuat dengan Kotlin dan NewPipe Extractor. Versi <span data-version>v0.5.2 Dynamic Driver</span>.</footer>
 
 <script src="config.js"></script>
 <script>
