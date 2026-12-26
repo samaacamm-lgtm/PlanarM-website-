@@ -4,11 +4,11 @@
 // ============================================================
 window.PLANARM_CONFIG = {
   // Link unduhan APK (semua tombol unduh di website otomatis memakai link ini)
-  downloadUrl: "https://www.mediafire.com/file/s361vqqpxyb9bnb/PlanarM+v0.5.2+Dynamic+Driver.apk/file",
+  downloadUrl: "https://github.com/samaacamm-lgtm/PlanarM/releases/download/v0.6.0/PlanarM-v0.6.0.apk",
 
   // Teks versi yang tampil di halaman
-  version: "v0.5.2 Dynamic Driver",
+  version: "v0.6.0",
 
   // Nama file APK yang tampil di langkah pemasangan
-  fileName: "PlanarM v0.5.2 Dynamic Driver.apk"
+  fileName: "PlanarM-v0.6.0.apk"
 };

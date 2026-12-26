@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PlanarM – Unduh pemutar musik Android</title>
-<meta name="description" content="PlanarM adalah pemutar musik streaming untuk Android, dibangun 100% dengan Kotlin di atas NewPipe Extractor. Unduh versi v0.5.2 Dynamic Driver.">
+<meta name="description" content="PlanarM: pemutar musik Android yang mencari dan memutar lagu dari YouTube, dengan lirik berjalan, unduhan offline, dan impor playlist Spotify. Unduh v0.6.0.">
 <meta name="theme-color" content="#0E1016">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,11 +51,6 @@ h2{font-size:clamp(32px,4.4vw,54px);font-weight:800}
 .why{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,80px);align-items:center}
 .why img{width:clamp(150px,22vw,280px);height:auto;border-radius:22%;box-shadow:0 24px 70px rgba(240,90,0,.35)}
 .why p{color:var(--mute);max-width:36em;margin-top:20px;font-size:18px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px}
-.feat div{padding:4px 32px 4px 0}
-.feat div+div{padding-left:32px;border-left:1px solid var(--line)}
-.feat h3{font-size:24px;margin-bottom:12px}
-.feat p{color:var(--mute)}
 .steps{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:28px;max-width:720px}
 .steps li{display:grid;grid-template-columns:64px 1fr;align-items:start}
 .steps b{font:800 52px/1 'Bricolage Grotesque',sans-serif;color:var(--or)}
@@ -70,17 +65,48 @@ footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-a
 @media(max-width:860px){
 .hero-in,.why{grid-template-columns:1fr}
 .why img{width:140px}
-.feat{grid-template-columns:1fr;gap:28px}
-.feat div,.feat div+div{padding:0;border:0}
-.feat div+div{border-top:1px solid var(--line);padding-top:28px}
 }
+.top{position:fixed;gap:16px;border-bottom:1px solid transparent;transition:background .25s,padding .25s}
+.top.solid{background:rgba(14,16,22,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line);padding-block:12px}
+.top nav{display:flex;gap:28px;margin-left:auto;margin-right:12px}
+.top nav a,footer a{color:var(--mute);text-decoration:none;font-size:15px}
+.top nav a:hover,footer a:hover{color:var(--text)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px #454a5a}
+.btn.ghost:hover{background:var(--panel)}
+.hint{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}
+.phones-col .hint{margin-top:18px}
+section[id]{scroll-margin-top:40px}
+.tr::before{content:"";display:block;width:64px;height:19px;margin-bottom:22px;background:repeating-linear-gradient(var(--or) 0 3px,transparent 3px 8px)}
+.sub{color:var(--mute);margin-top:16px;max-width:36em}
+.group{display:grid;grid-template-columns:1fr 2.2fr;gap:24px 48px;padding:40px 0;border-top:1px solid var(--line)}
+.group:first-of-type{margin-top:48px}
+.group h3{font-size:30px}
+.group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.group strong{display:block;font-weight:600;margin-bottom:4px}
+.group li{color:var(--mute);font-size:16px}
+.group li strong{color:var(--text);font-size:17px}
+.steps a{color:var(--text);text-underline-offset:3px}
+details{border-top:1px solid var(--line);max-width:760px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+.faq{margin-top:40px}
+summary{cursor:pointer;padding:22px 40px 22px 0;font-weight:600;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;color:var(--or);font-size:28px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);padding:0 0 22px}
+footer{border-top:1px solid var(--line)}
+footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-bottom:16px}
+footer p{max-width:46em;margin:auto}
+@media(max-width:860px){.top nav{display:none}.group{grid-template-columns:1fr}.group ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="top">
 <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="38" height="38">PlanarM</a>
-<a class="btn sm" data-download href="#">Unduh APK</a>
+<nav aria-label="Navigasi"><a href="#fitur">Fitur</a><a href="#pasang">Cara memasang</a><a href="#bantuan">Bantuan</a><a href="https://github.com/samaacamm-lgtm/PlanarM">GitHub</a></nav>
+<a class="btn sm" data-download href="https://github.com/samaacamm-lgtm/PlanarM/releases/download/v0.6.0/PlanarM-v0.6.0.apk">Unduh APK</a>
 </header>
 <main>
 <section class="hero">
@@ -88,14 +114,17 @@ footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-a
 <div class="hero-in">
 <div>
 <h1>Dengar detail yang selama ini terlewat.</h1>
-<p class="lead">PlanarM adalah pemutar musik streaming untuk Android. Tampilannya gelap dengan aksen orange, dibangun 100% dengan Kotlin di atas NewPipe Extractor.</p>
-<a class="btn" data-download href="#">Unduh versi <span data-version>v0.5.2 Dynamic Driver</span></a>
-<p class="note">Gratis untuk Android. Unduhan lewat MediaFire.</p>
+<p class="lead">PlanarM mencari dan memutar lagu dari YouTube di HP Android-mu. Dengarkan di latar belakang, ikuti liriknya, dan simpan lagu untuk diputar offline.</p>
+<div class="acts"><a class="btn" data-download href="https://github.com/samaacamm-lgtm/PlanarM/releases/download/v0.6.0/PlanarM-v0.6.0.apk">Unduh versi <span data-version>v0.6.0</span></a><a class="btn ghost" href="https://github.com/samaacamm-lgtm/PlanarM">Lihat kode sumber</a></div>
+<p class="note">Gratis, untuk Android 7.0 ke atas. Diunduh dari GitHub Releases.</p>
 </div>
+<div class="phones-col">
 <div class="phones">
 <figure class="ph a" data-k="a"><button type="button" aria-pressed="false"><img src="assets/screenshot-beranda.jpg" width="540" height="1200" alt="Beranda PlanarM dengan pilihan suasana Semua, Santai, Fokus, Olahraga, serta kotak sampul lagu yang baru diputar"></button></figure>
 <figure class="ph b" data-k="b"><button type="button" aria-pressed="false"><img src="assets/screenshot-pemutar.jpg" width="540" height="1200" alt="Layar Sedang diputar di PlanarM dengan latar warna dari sampul lagu, bilah progres, serta tombol Lirik dan Antrean"></button></figure>
 <figure class="ph c" data-k="c"><button type="button" aria-pressed="false"><img src="assets/screenshot-artis.jpg" width="540" height="1200" alt="Halaman artis Necry Talkie di PlanarM dengan tombol Putar, Berlangganan, serta tab Lagu, Album, dan Tentang"></button></figure>
+</div>
+<p class="hint">Ketuk salah satu layar untuk memperbesar.</p>
 </div>
 </div>
 </section>
@@ -103,37 +132,66 @@ footer{padding:32px clamp(20px,5vw,64px);color:var(--mute);font-size:14px;text-a
 <section class="sec why">
 <img src="assets/logo.svg" alt="Logo PlanarM: huruf P dari tiga garis sejajar" width="280" height="280">
 <div>
-<h2>Kenapa namanya Planar?</h2>
+<h2 class="tr">Kenapa namanya Planar?</h2>
 <p>Driver planar magnetic memakai diafragma tipis dan rata yang digerakkan di seluruh permukaannya sekaligus, sehingga suara terdengar cepat dan bersih.</p>
 <p>Logo PlanarM meniru itu: huruf P disusun dari tiga jejak konduktor yang sejajar, seperti jalur tipis pada diafragma.</p>
 </div>
 </section>
 
-<section class="sec" style="padding-top:0">
-<h2>Yang bisa kamu lakukan</h2>
-<div class="feat">
-<div><h3>Pilih sesuai suasana</h3><p>Di Beranda, pilih Santai, Fokus, atau Olahraga, lalu lanjutkan dari lagu yang baru diputar.</p></div>
-<div><h3>Pemutar layar penuh</h3><p>Sampul besar, bilah progres yang jelas, serta tombol Lirik dan Antrean dalam satu layar.</p></div>
-<div><h3>Cari dan simpan</h3><p>Temukan lagu lewat Cari, lalu kumpulkan favoritmu di Koleksi.</p></div>
-</div>
+<section class="sec" id="fitur" style="padding-top:0">
+<h2 class="tr">Yang bisa kamu lakukan</h2>
+<div class="group"><h3>Temukan musik</h3><ul>
+<li><strong>Beranda sesuai suasana</strong>Lanjutkan yang baru diputar, lihat rekomendasi untukmu, atau pilih Santai, Fokus, dan Olahraga.</li>
+<li><strong>Cari apa saja</strong>Lagu, artis, dan album, lengkap dengan halaman artis dan daftar putar.</li>
+</ul></div>
+<div class="group"><h3>Dengarkan</h3><ul>
+<li><strong>Jalan di latar belakang</strong>Kontrol pemutaran langsung dari notifikasi.</li>
+<li><strong>Lirik berjalan</strong>Mengikuti lagu, bila videonya punya subtitle di YouTube.</li>
+<li><strong>Antrean sesukamu</strong>Tambahkan lagu ke antrean, lalu putar berurutan atau acak.</li>
+<li><strong>Atur kualitas audio</strong>Pilih Tinggi, Sedang, atau Rendah.</li>
+<li><strong>Sabar saat sinyal jelek</strong>Pemutar mencoba lagi di lagu yang sama, bukan melompat.</li>
+</ul></div>
+<div class="group"><h3>Koleksimu</h3><ul>
+<li><strong>Simpan favorit</strong>Lagu disukai, daftar putar, artis, dan album dalam satu tempat.</li>
+<li><strong>Putar offline</strong>Unduh lagu dan dengarkan tanpa internet.</li>
+<li><strong>Impor dari Spotify</strong>Tempel link playlist publik, tanpa login Spotify. Sekitar 100 lagu pertama.</li>
+<li><strong>Menu di tiap lagu</strong>Bagikan, sukai, antrekan, unduh, atau buka artisnya.</li>
+</ul></div>
+<div class="group"><h3>Akun, kalau mau</h3><ul>
+<li><strong>Masuk dengan Google</strong>Sinkronkan lagu disukai, riwayat, dan daftar putar antar-perangkat.</li>
+<li><strong>Tidak wajib</strong>Masuk hanya diperlukan untuk sinkronisasi.</li>
+</ul></div>
 </section>
 
 <section class="sec" id="pasang" style="padding-top:0">
-<h2>Cara memasang</h2>
+<h2 class="tr">Cara memasang</h2>
 <ol class="steps">
-<li><b>1</b><div><h3>Unduh APK</h3><p>Tekan tombol unduh, lalu ambil file di halaman MediaFire.</p></div></li>
-<li><b>2</b><div><h3>Izinkan pemasangan</h3><p>Saat diminta, aktifkan izin pasang aplikasi dari sumber luar untuk browser yang kamu pakai.</p></div></li>
-<li><b>3</b><div><h3>Buka dan pasang</h3><p>Buka <span data-file>PlanarM v0.5.2 Dynamic Driver.apk</span> dari notifikasi atau folder Unduhan, lalu ketuk Pasang.</p></div></li>
+<li><b>1</b><div><h3>Unduh APK</h3><p>Tekan tombol unduh. File diambil langsung dari GitHub Releases.</p></div></li>
+<li><b>2</b><div><h3>Izinkan pemasangan</h3><p>Saat diminta, izinkan pemasangan aplikasi dari sumber tersebut.</p></div></li>
+<li><b>3</b><div><h3>Buka dan pasang</h3><p>Buka <span data-file>PlanarM-v0.6.0.apk</span> dari notifikasi atau folder Unduhan, lalu ketuk Pasang.</p></div></li>
 </ol>
-<p class="warn">Ini versi pre-alpha. Beberapa fitur belum lengkap dan bug masih mungkin muncul.</p>
+<p class="warn">Ini versi pre-alpha, jadi bug masih mungkin muncul. Kalau kamu masih memakai v0.5.0, versi baru akan terpasang terpisah dan data lama tidak ikut pindah.</p>
+</section>
+
+<section class="sec" id="bantuan" style="padding-top:0">
+<h2 class="tr">Kalau ada kendala</h2>
+<div class="faq">
+<details><summary>Muncul “YouTube sedang memblokir akses dari jaringan ini”</summary><p>YouTube menahan alamat IP jaringanmu, sering terjadi di data seluler. Ganti jaringan, pakai VPN, atau tunggu beberapa menit.</p></details>
+<details><summary>Lirik lagunya tidak ada</summary><p>Video lagu tersebut tidak punya subtitle di YouTube.</p></details>
+<details><summary>Lagu impor dari Spotify kurang tepat</summary><p>PlanarM memilih hasil teratas pencarian YouTube untuk judul dan artisnya, jadi sesekali bisa meleset.</p></details>
+<details><summary>Unduhan hilang setelah aplikasi dihapus</summary><p>Unduhan disimpan di folder milik aplikasi, bukan di folder Musik, sehingga ikut terhapus.</p></details>
+</div>
 </section>
 
 <section class="cta">
 <h2>Coba PlanarM sekarang</h2>
-<a class="btn" data-download href="#">Unduh versi <span data-version>v0.5.2 Dynamic Driver</span></a>
+<a class="btn" data-download href="https://github.com/samaacamm-lgtm/PlanarM/releases/download/v0.6.0/PlanarM-v0.6.0.apk">Unduh versi <span data-version>v0.5.2 Dynamic Driver</span></a>
 </section>
 </main>
-<footer>PlanarM dibuat dengan Kotlin dan NewPipe Extractor. Versi <span data-version>v0.5.2 Dynamic Driver</span>.</footer>
+<footer>
+<div><a href="https://github.com/samaacamm-lgtm/PlanarM">Kode sumber</a><a href="https://github.com/samaacamm-lgtm/PlanarM/releases">Semua rilis</a><a href="https://github.com/samaacamm-lgtm/PlanarM/issues">Laporkan bug</a></div>
+<p>PlanarM <span data-version>v0.6.0</span>, dibuat dengan Kotlin, Jetpack Compose, dan NewPipeExtractor. Tidak berafiliasi dengan YouTube, Google, atau Spotify. Gunakan untuk keperluan pribadi dan patuhi ketentuan layanan serta hak cipta yang berlaku.</p>
+</footer>
 
 <script src="config.js"></script>
 <script>
@@ -154,7 +212,7 @@ var y=y0+Math.sin(x/110+t*0.0011+i*0.42)*22*env+Math.sin(x/53-t*0.0007+i*0.9)*7*
 d+=(x?'L':'M')+x+' '+y.toFixed(1)}
 ps[i].setAttribute('d',d)}}
 draw(0);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var on=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(svg);(function loop(t){if(on)draw(t);requestAnimationFrame(loop)})(0)}
 })();
 </script>
 <script>
@@ -167,6 +225,9 @@ if(box.dataset.active===k)delete box.dataset.active;else box.dataset.active=k;
 bs.forEach(function(x){x.setAttribute('aria-pressed',String(x.parentNode.dataset.k===box.dataset.active))})
 })})
 })();
+</script>
+<script>
+(function(){var h=document.querySelector('.top');function f(){h.classList.toggle('solid',scrollY>20)}addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
 </html>
